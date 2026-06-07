@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Willkommen am Hofe zu Sanssouci</title>
+<meta name="description" content="Königlich-Preußische Hofkanzlei – Audienz gewährt für edle Gäste am drahtlosen Hofe zu Sanssouci.">
+<meta name="robots" content="noindex, nofollow">
+
+<!-- Open Graph (für hübsche Link-Vorschauen) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Willkommen am Hofe zu Sanssouci">
+<meta property="og:description" content="Audienz gewährt – Königlich-Preußische Hofkanzlei.">
+<meta property="og:image" content="og-image.jpg">
+
+<!-- Crown-Favicon als inline SVG (kein extra Request) -->
+<link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>♛</text></svg>">
+
+<!-- Bunny Fonts statt Google Fonts: GDPR-freundlich, gleiche Schriften -->
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=cormorant-garamond:400i,500,600,700|cinzel-decorative:400,700,900|pinyon-script:400" rel="stylesheet">
+
+<style>
+  :root {
+    --gold: #c9a961;
+    --gold-light: #e8d28f;
+    --gold-deep: #8b6f2e;
+    --royal-blue: #1a2847;
+    --royal-blue-deep: #0f1830;
+    --cream: #f4ead5;
+    --parchment: #e8dcb8;
+    --ink: #2a1f15;
+    --rouge: #8b2635;
+    --green-success: #4a7c3a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    min-height: 100vh;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse at top, #1f3258 0%, var(--royal-blue) 40%, var(--royal-blue-deep) 100%);
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 25% 25%, rgba(201, 169, 97, 0.04) 2px, transparent 3px),
+      radial-gradient(circle at 75% 75%, rgba(201, 169, 97, 0.04) 2px, transparent 3px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+
+  .frame {
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    background: linear-gradient(180deg, var(--cream) 0%, var(--parchment) 100%);
+    padding: 3rem 2.8rem 2.5rem;
+    box-shadow:
+      0 0 0 1px var(--gold-deep),
+      0 0 0 10px var(--cream),
+      0 0 0 11px var(--gold),
+      0 0 0 19px var(--royal-blue-deep),
+      0 0 0 20px var(--gold-light),
+      0 30px 80px rgba(0,0,0,0.5);
+    animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .corner {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    color: var(--gold-deep);
+    opacity: 0.7;
+  }
+  .corner.tl { top: 8px; left: 8px; }
+  .corner.tr { top: 8px; right: 8px; transform: scaleX(-1); }
+  .corner.bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+  .corner.br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
+
+  .stamp {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 3px double var(--rouge);
+    color: var(--rouge);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: 'Cinzel Decorative', Georgia, serif;
+    font-size: 0.6rem;
+    line-height: 1.2;
+    letter-spacing: 0.1em;
+    transform: rotate(12deg);
+    opacity: 0.85;
+    padding: 0.5rem;
+    z-index: 2;
+    animation: stampIn 0.6s 0.5s backwards cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes stampIn {
+    0% { transform: rotate(40deg) scale(2); opacity: 0; }
+    100% { transform: rotate(12deg) scale(1); opacity: 0.85; }
+  }
+  .stamp span { display: block; }
+  .stamp .big { font-size: 0.85rem; font-weight: 900; margin: 0.2rem 0; }
+
+  .crown {
+    text-align: center;
+    margin-bottom: 0.25rem;
+    color: var(--gold-deep);
+    font-size: 2.5rem;
+    line-height: 1;
+  }
+
+  .eyebrow {
+    text-align: center;
+    font-family: 'Cinzel Decorative', Georgia, serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    color: var(--gold-deep);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  h1 {
+    font-family: 'Cinzel Decorative', Georgia, serif;
+    text-align: center;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    font-weight: 900;
+    color: var(--royal-blue);
+    line-height: 1.15;
+    margin-bottom: 0.25rem;
+    text-shadow: 1px 1px 0 rgba(201, 169, 97, 0.3);
+  }
+
+  .script {
+    font-family: 'Pinyon Script', cursive;
+    text-align: center;
+    font-size: 1.6rem;
+    color: var(--gold-deep);
+    margin-bottom: 1rem;
+    line-height: 1;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin: 1rem 0;
+    color: var(--gold-deep);
+  }
+  .divider::before, .divider::after {
+    content: "";
+    flex: 1;
+    max-width: 100px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-deep), transparent);
+  }
+  .divider-ornament {
+    font-size: 1rem;
+    transform: rotate(45deg);
+  }
+
+  .greeting {
+    font-style: italic;
+    text-align: center;
+    font-size: 1.15rem;
+    color: var(--ink);
+    line-height: 1.5;
+    margin-bottom: 1.25rem;
+    padding: 0 1rem;
+  }
+  .greeting .drop {
+    font-family: 'Cinzel Decorative', Georgia, serif;
+    font-style: normal;
+    font-size: 2.6rem;
+    float: left;
+    line-height: 0.85;
+    padding: 0.4rem 0.5rem 0 0;
+    color: var(--rouge);
+  }
+
+  .status {
+    background: rgba(74, 124, 58, 0.08);
+    border: 1px solid var(--green-success);
+    padding: 1rem 1.25rem;
+    margin: 1.25rem 0;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .status::before {
+    content: "✓";
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    background: var(--green-success);
+    color: var(--cream);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    font-weight: bold;
+  }
+  .status-text { font-size: 1rem; color: var(--ink); line-height: 1.4; }
+  .status-text strong {
+    font-family: 'Cinzel Decorative', Georgia, serif;
+    color: var(--green-success);
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  h2 {
+    font-family: 'Cinzel Decorative', Georgia, serif;
+    font-size: 1rem;
+    color: var(--royal-blue);
+    text-align: center;
+    margin: 1.25rem 0 0.75rem;
+    letter-spacing: 0.15em;
+  }
+
+  ul.hofregeln { list-style: none; padding: 0 0.5rem; }
+  ul.hofregeln li {
+    position: relative;
+    padding: 0.5rem 0 0.5rem 1.75rem;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  ul.hofregeln li::before {
+    content: "❦";
+    position: absolute;
+    left: 0;
+    top: 0.55rem;
+    color: var(--gold-deep);
+    font-size: 0.9rem;
+  }
+  ul.hofregeln em {
+    color: var(--rouge);
+    font-weight: 600;
+    font-style: italic;
+  }
+
+  .codex {
+    background: rgba(201, 169, 97, 0.08);
+    border-left: 3px solid var(--gold-deep);
+    border-right: 3px solid var(--gold-deep);
+    padding: 0.75rem 1.25rem;
+    margin: 1.25rem 0;
+  }
+
+  .signature {
+    text-align: right;
+    margin-top: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  .signature .name {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 2rem;
+    color: var(--rouge);
+    line-height: 1;
+  }
+  .signature .title {
+    font-style: italic;
+    color: var(--gold-deep);
+    font-size: 0.85rem;
+    margin-top: 0.2rem;
+  }
+
+  .actions {
+    margin: 1.5rem auto 0;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  a.proclaim {
+    font-family: 'Cinzel Decorative', Georgia, serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-deep) 100%);
+    color: var(--royal-blue-deep);
+    border: 2px solid var(--gold-deep);
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.5),
+      0 4px 0 var(--gold-deep),
+      0 8px 16px rgba(0,0,0,0.3);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    display: inline-block;
+  }
+  a.proclaim:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.6),
+      0 6px 0 var(--gold-deep),
+      0 12px 20px rgba(0,0,0,0.35);
+  }
+  a.proclaim:active {
+    transform: translateY(2px);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.5),
+      0 2px 0 var(--gold-deep),
+      0 4px 8px rgba(0,0,0,0.3);
+  }
+
+  .footnote {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.75rem;
+    color: var(--gold-deep);
+    font-style: italic;
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 600px) {
+    .frame { padding: 2.5rem 1.25rem 2rem; }
+    .corner { width: 35px; height: 35px; }
+    .stamp { width: 75px; height: 75px; font-size: 0.5rem; top: 0.5rem; right: 0.5rem; }
+    .stamp .big { font-size: 0.7rem; }
+    .greeting { font-size: 1rem; }
+    ul.hofregeln li { font-size: 0.95rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="frame">
+
+    <div class="stamp" aria-hidden="true">
+      <div>
+        <span>AUDIENZ</span>
+        <span class="big">GEWÄHRT</span>
+        <span>MMXXVI</span>
+      </div>
+    </div>
+
+    <svg class="corner tl" viewBox="0 0 60 60" fill="currentColor" aria-hidden="true">
+      <path d="M5 5 L55 5 L55 8 L8 8 L8 55 L5 55 Z M12 12 Q30 14 30 30 Q14 30 12 12 Z M20 20 L20 25 L25 25 L25 20 Z"/>
+    </svg>
+    <svg class="corner tr" viewBox="0 0 60 60" fill="currentColor" aria-hidden="true">
+      <path d="M5 5 L55 5 L55 8 L8 8 L8 55 L5 55 Z M12 12 Q30 14 30 30 Q14 30 12 12 Z M20 20 L20 25 L25 25 L25 20 Z"/>
+    </svg>
+    <svg class="corner bl" viewBox="0 0 60 60" fill="currentColor" aria-hidden="true">
+      <path d="M5 5 L55 5 L55 8 L8 8 L8 55 L5 55 Z M12 12 Q30 14 30 30 Q14 30 12 12 Z M20 20 L20 25 L25 25 L25 20 Z"/>
+    </svg>
+    <svg class="corner br" viewBox="0 0 60 60" fill="currentColor" aria-hidden="true">
+      <path d="M5 5 L55 5 L55 8 L8 8 L8 55 L5 55 Z M12 12 Q30 14 30 30 Q14 30 12 12 Z M20 20 L20 25 L25 25 L25 20 Z"/>
+    </svg>
+
+    <div class="crown">♛</div>
+    <div class="eyebrow">Königlich-Preußische Hofkanzlei</div>
+
+    <h1>Willkommen am Hofe</h1>
+    <div class="script">~ zu Sanssouci ~</div>
+
+    <div class="divider">
+      <span class="divider-ornament">❦</span>
+    </div>
+
+    <p class="greeting">
+      <span class="drop">E</span>delster Gast, Eure Anwesenheit ehrt Unser Haus! Die Audienz ist gewährt, das drahtlose Tor zur weiten Welt steht Euch offen. Möget Ihr nun ohne Sorge surfen, streamen und Eure Botschaften versenden.
+    </p>
+
+    <div class="status">
+      <div class="status-text">
+        <strong>VERBINDUNG ETABLIERT</strong>
+        Ihr seid mit dem königlich-preußischen Drahtlosnetz verbunden. Die Pforten zum Internet stehen offen.
+      </div>
+    </div>
+
+    <h2>Hofregeln zur Erinnerung</h2>
+
+    <div class="codex">
+      <ul class="hofregeln">
+        <li><em>Keine Belagerung</em> fremder Festungen — DDoS bleibt dem Pöbel überlassen.</li>
+        <li><em>Kein Plündern</em> geistigen Eigentums — Der Alte Fritz war Aufklärer, nicht Pirat.</li>
+        <li><em>Windhundvideos</em> haben Vorrang vor Katzenvideos — Friedrich II. hätte es so gewünscht.</li>
+        <li><em>Französisch sprechen</em> ist gern gesehen, beschleunigt aber nichts. <span style="font-style:italic;">Pas de souci.</span></li>
+        <li><em>Bei Verbindungsabbruch:</em> Apparat aus- und wieder einschalten — Brauch seit der Telegraphie.</li>
+        <li><em>Kühlschrank</em> nur mit königlicher Erlaubnis öffnen — andernfalls droht Bandbreitendrosselung.</li>
+      </ul>
+    </div>
+
+    <div class="signature">
+      <div class="name">Friedrich R.</div>
+      <div class="title">Hausherr und Routerwart zu Bannewitz</div>
+    </div>
+
+    <div class="actions">
+      <a class="proclaim" href="https://duckduckgo.com" id="continue">⚜ Zur weiten Welt ⚜</a>
+    </div>
+
+    <p class="footnote">Sapere aude — und vergiss nicht, dich abzumelden.</p>
+
+  </div>
+</div>
+
+</body>
+</html>
